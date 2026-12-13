@@ -583,3 +583,4 @@ main > .page-head:last-child { border-bottom: 0; padding-bottom: clamp(72px, 12v
 }
 .statement { margin-top: 0; }
 .ltr.nobr { white-space: nowrap; }
+.en-title { font-size: clamp(28px, 4vw, 40px); margin: 0 0 12px; }
