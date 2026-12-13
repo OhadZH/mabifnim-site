@@ -584,3 +584,11 @@ main > .page-head:last-child { border-bottom: 0; padding-bottom: clamp(72px, 12v
 .statement { margin-top: 0; }
 .ltr.nobr { white-space: nowrap; }
 .en-title { font-size: clamp(28px, 4vw, 40px); margin: 0 0 12px; }
+.store-badge { display: inline-block; line-height: 0; padding: 0; border-radius: 10px; }
+.store-badge img { display: block; height: 54px; width: auto; }
+.store-badge.cta-mini img { height: 40px; }
+.store-badge:focus-visible { outline: 3px solid var(--green); outline-offset: 4px; }
+@media (hover: hover) { .store-badge { transition: transform .15s; } .store-badge:hover { transform: translateY(-1px); } }
+.foot-cta .store-badge { margin-inline-start: auto; }
+.app-cta .store-badge img { height: 48px; }
+@media (max-width: 600px) { .foot-cta .store-badge { margin-inline-start: 72px; } }
