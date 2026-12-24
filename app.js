@@ -15,7 +15,7 @@ const kick=()=>{raf=raf||requestAnimationFrame(frame)};addEventListener("scroll"
 const box=$("#hit"),inp=$("#e");if(box&&inp){const T={green:"ללא חשש ידוע",yellow:"חשש נמוך",orange:"חשש בינוני",red:"חשש גבוה"};let A=null,touched=false,t=0,cur=1;
  const load=()=>load.p=load.p||fetch("/additives/list.json").then(r=>r.json()).then(x=>A=x).catch(()=>{load.p=null}),by=c=>A&&A.find(a=>a[0]===c);
  const put=(code,name,tier,text,href)=>{clearTimeout(t);box.classList.add("swap");t=setTimeout(()=>{const e=$(".e",box),p=$(".pill",box);e.textContent=code;e.className="e t-"+(tier||"yellow");$("h3 span",box).textContent=name;p.textContent=T[tier]||"";p.className=tier?"pill t-"+tier:"pill";p.hidden=!tier;$("p",box).textContent=text;box.href=href;box.classList.remove("swap")},calm?0:220)};
- const show=a=>{$$(".ec").forEach(b=>b.classList.toggle("on",b.textContent===a[0]));put(a[0],a[1],a[2],a[3],"/additives/"+a[0].toLowerCase()+"/")};
+ const show=a=>{$$(".ec").forEach(b=>b.classList.toggle("on",b.textContent===a[0]));put(a[0],a[1],a[2],a[3],"/additives/"+(a[4]||a[0].toLowerCase())+"/")};
  inp.addEventListener("focus",load);inp.addEventListener("input",async()=>{touched=true;await load();if(!A)return;const v=inp.value.trim().toLowerCase().replace(/^e[\s-]*(?=\d)/,"");if(!v)return show(by("E920"));
   const a=A.find(x=>x[0].toLowerCase()==="e"+v)||A.find(x=>x[0].toLowerCase().startsWith("e"+v)||x[1].toLowerCase().includes(v));a?show(a):put("?","לא מצאנו","","אפשר לחפש לפי מספר, כמו 420, או לפי שם, כמו סורביטול.","/additives/")});
  inp.form&&inp.form.addEventListener("submit",e=>{e.preventDefault();if(A&&$(".e",box).textContent!=="?")location.href=box.href});
