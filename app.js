@@ -51,5 +51,14 @@ function demo() {
 }
 words.forEach((b) => b.addEventListener("click", () => { clearTimeout(auto); pick(b); }));
 if (words.length) pick(words[1]);
+// inside TikTok's browser on the iPhone the App Store can't open: a download button shows how to get there instead (the rest is in the page's head, build.js TIKTOK)
+if(d.documentElement.classList.contains("tt")){const LINK="https://apps.apple.com/il/app/id6841434058";let box=null;
+ const make=()=>{box=d.createElement("dialog");box.className="tik";box.setAttribute("aria-labelledby","tik-h");
+  box.innerHTML='<div><h2 id="tik-h">להורדה באייפון מטיקטוק</h2><p>טיקטוק חוסמת פתיחה ישירה של ה-<span class="nobr">App Store</span>. שני קליקים וזה נפתח:</p><ol><li><span>לחצו על <b aria-label="שלוש נקודות">•••</b> (בפינת המסך)</span></li><li><span>בחרו <b>״פתיחה בדפדפן״</b> <span class="nobr">(<bdi>Open in browser</bdi>)</span></span></li></ol><button class="btn" type="button" data-copy aria-live="polite">העתקת קישור להורדה</button><input class="ltr" readonly aria-label="קישור להורדה" hidden><p class="or">או חפשו ״מה בפנים״ ב-<span class="nobr">App Store</span></p><button class="x" type="button">סגור</button></div>';
+  const copy=$("[data-copy]",box),inp=$("input",box);let t=0;inp.value=LINK;
+  copy.addEventListener("click",async()=>{let ok=false;try{await navigator.clipboard.writeText(LINK);ok=true}catch{inp.hidden=false;inp.focus();inp.setSelectionRange(0,LINK.length);try{ok=d.execCommand("copy")}catch{}inp.hidden=ok;copy.focus()}
+   copy.textContent=ok?"הקישור הועתק!":"סמנו את הקישור והעתיקו";clearTimeout(t);t=setTimeout(()=>{copy.textContent="העתקת קישור להורדה"},ok?2000:4000)});
+  $(".x",box).addEventListener("click",()=>box.close());box.addEventListener("click",e=>{if(e.target===box)box.close()});d.body.append(box)};
+ d.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="apps.apple.com"]');if(!a)return;e.preventDefault();e.stopPropagation();if(!box)make();if(!box.open)box.showModal()},true)}
 // the phone menu closes on a tap outside or Escape
 const menu=$(".menu");if(menu){d.addEventListener("click",e=>{if(!menu.contains(e.target))menu.open=false});d.addEventListener("keydown",e=>{if(e.key==="Escape")menu.open=false})}}
